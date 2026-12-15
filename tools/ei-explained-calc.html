@@ -213,7 +213,7 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; }
         <div class="result-top">
           <div class="result-title-row">
             <h2 id="results-heading">Your weekly benefit</h2>
-            <span class="horizon">2026 rules — 55% of insurable earnings</span>
+            <span class="horizon">2027 rules — 55% of insurable earnings</span>
           </div>
 
           <div class="versus">
@@ -224,7 +224,7 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; }
             </div>
             <div class="scenario cap">
               <h3>The ceiling</h3>
-              <div class="big">$729</div>
+              <div class="big">$749</div>
               <div class="row"><span>The most anyone gets</span><strong>/week</strong></div>
             </div>
           </div>
@@ -244,8 +244,8 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; }
     <details class="assumptions">
       <summary>How this works</summary>
       <div class="body">
-        <p><strong>The math:</strong> EI pays 55% of your average weekly earnings, up to a maximum. In 2026, only earnings up to $68,900 a year count — that is what produces the $729 weekly maximum.</p>
-        <code>weekly benefit = 55% × weekly earnings, capped at $729</code>
+        <p><strong>The math:</strong> EI pays 55% of your average weekly earnings, up to a maximum. In 2027, only earnings up to $70,800 a year count — that is what produces the $749 weekly maximum.</p>
+        <code>weekly benefit = 55% × weekly earnings, capped at $749</code>
         <p>Educational estimate — your actual benefit depends on your official earnings record and Service Canada&rsquo;s calculation.</p>
       </div>
     </details>
@@ -260,7 +260,7 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; }
       /* === PURE-MATH-START === */
       var EI_RATE = 0.55;
       var EI_MAX_INSURABLE = 68900;
-      var EI_MAX_WEEKLY = 729;
+      var EI_MAX_WEEKLY = 749;
 
       function eiWeeklyBenefit(weeklyEarnings) {
         weeklyEarnings = Math.max(0, weeklyEarnings);
@@ -294,10 +294,10 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; }
         var note = el('eiNote');
         if (r.capped) {
           note.className = 'punchline capped';
-          note.innerHTML = 'Your earnings are above the <strong>$68,900</strong> maximum insurable earnings, so you get the maximum <strong>$729/week</strong>.';
+          note.innerHTML = 'Your earnings are above the <strong>$70,800</strong> maximum insurable earnings, so you get the maximum <strong>$749/week</strong>.';
         } else {
           note.className = 'punchline';
-          note.innerHTML = 'Your earnings are under the <strong>$68,900</strong> maximum, so the full 55% of your pay is your benefit: <strong>' + dollars(r.benefit) + '/week</strong>.';
+          note.innerHTML = 'Your earnings are under the <strong>$70,800</strong> maximum, so the full 55% of your pay is your benefit: <strong>' + dollars(r.benefit) + '/week</strong>.';
         }
       }
 
