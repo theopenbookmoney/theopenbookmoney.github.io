@@ -1,6 +1,7 @@
-// Open Book tools service worker: cache-first so tools work offline
+// Open Book tools service worker: network-first pages (never stale),
+// cache-first assets so tools work offline
 // (e.g. Sleep Sounds from the home screen in airplane mode).
-var CACHE = 'openbook-tools-v15';
+var CACHE = 'openbook-tools-v16';
 var ASSETS = [
   '/tools/',
   '/tools/index.html',
@@ -84,6 +85,10 @@ var ASSETS = [
   '/tools/inflation-calc-icon-180.png',
   '/tools/inflation-calc-icon-512.png',
   '/tools/inflation-calc-manifest.json',
+  '/tools/tfsa-room-calc.html',
+  '/tools/tfsa-room-calc-icon-180.png',
+  '/tools/tfsa-room-calc-icon-512.png',
+  '/tools/tfsa-room-calc-manifest.json',
 ];
 self.addEventListener('install', function (e) {
   e.waitUntil(
@@ -101,6 +106,20 @@ self.addEventListener('activate', function (e) {
 });
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
+  var isPage = e.request.mode === 'navigate' ||
+    e.request.url.endsWith('.html') || e.request.url.endsWith('/tools/');
+  if (isPage) {
+    // Network-first for pages so visitors never see stale content;
+    // cache is only the offline fallback.
+    e.respondWith(
+      fetch(e.request).then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+        return res;
+      }).catch(function () { return caches.match(e.request); })
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then(function (hit) {
       return hit || fetch(e.request).then(function (res) {
