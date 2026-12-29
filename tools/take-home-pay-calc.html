@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="data:," />
-  <title>Take-Home Pay Calculator (Canada, 2027) · The Open Book</title>
+  <title>Take-Home Pay Calculator Canada 2027 — Salary &amp; Payroll Deductions · The Open Book</title>
+  <meta name="description" content="Free Canadian salary and payroll calculator for 2027: enter a gross salary and province to see take-home pay after federal and provincial tax, CPP/QPP and EI — annual, monthly and biweekly net pay, with the full deduction breakdown." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -82,6 +83,12 @@
     details.assumptions summary { cursor: pointer; font-weight: 700; color: var(--ink); font-size: 0.95rem; }
     details.assumptions ul { margin: 10px 0 0 1.2rem; padding: 0; } details.assumptions li { margin-bottom: 6px; }
     .fineprint { max-width: 1060px; margin: 0 auto; padding: 0 22px 40px; color: var(--muted); font-size: 0.85rem; }
+    .examples { max-width: 760px; margin-top: 40px; }
+    .examples h2 { font-family: "Source Serif 4", Georgia, serif; font-size: 1.45rem; letter-spacing: -0.02em; margin: 0 0 10px; }
+    .examples h3 { font-size: 1.02rem; margin: 24px 0 6px; }
+    .examples p { color: var(--muted); margin: 0 0 12px; }
+    .examples .table-wrap { overflow-x: auto; margin: 14px 0 6px; }
+    .examples td:first-child { font-weight: 600; }
   </style>
 <style>
 /* The Open Book canonical palette (light + dark), laid over each
@@ -111,7 +118,7 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; }
   <div class="tool-page">
     <div class="tool-head">
       <h1>Take-Home Pay Calculator</h1>
-      <p class="lede">2027 Canadian taxes, CPP and EI (figures take effect January 1, 2027) — every province and territory. See what a salary is actually worth in your pocket.</p>
+      <p class="lede">A free Canadian salary calculator for 2027 payroll deductions: enter your gross salary and province, and see your net take-home pay after income tax, CPP/QPP and EI — every province and territory, annual, monthly and biweekly.</p>
     </div>
     <div class="tool-grid">
       <div class="card inputs">
@@ -163,15 +170,44 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; }
         <details class="assumptions">
           <summary>What's included — and what isn't</summary>
           <ul>
-            <li><strong>Included:</strong> 2027 federal + provincial/territorial income tax brackets and basic personal amounts; CPP/QPP (5.75% / 6.30%) and CPP2/QPP2 (4%) to the 2027 ceilings; EI premiums (1.64%); federal tax credits for CPP/EI contributions; Quebec's 16.5% federal abatement.</li>
-            <li><strong>Not included:</strong> Ontario surtax and health premium; Quebec QPIP premiums; the Canada employment amount and other credits (medical, tuition, donations…); employer deductions (pension, union dues, benefits). Real paycheques will differ slightly — usually in your favour.</li>
+            <li><strong>Included:</strong> 2027 federal + provincial/territorial income tax brackets and basic personal amounts; Ontario surtax and health premium; CPP/QPP (5.75% / 6.30%) and CPP2/QPP2 (4%) to the 2027 ceilings; EI premiums (1.64%); federal tax credits for CPP/EI contributions; Quebec's 16.5% federal abatement.</li>
+            <li><strong>Not included:</strong> Quebec QPIP premiums; the Canada employment amount and other credits (medical, tuition, donations…); employer deductions (pension, union dues, benefits). Real paycheques will differ slightly — usually in your favour.</li>
             <li>Figures are estimates for education, not tax advice. Verify with CRA payroll tables or certified tax software before filing.</li>
           </ul>
         </details>
       </div>
     </div>
+    <section class="examples">
+      <h2>How much is a salary after tax in Ontario in 2027?</h2>
+      <p>Ontario is the most-searched province, so here are worked examples from this calculator — gross salary, then take-home pay after federal tax, Ontario tax including surtax and the health premium, CPP and EI. Basic personal amounts only, no RRSP deduction. Your province will differ: run your own numbers above.</p>
+      <div class="table-wrap">
+      <table>
+        <tr><th>Gross salary</th><th class="num">Take-home / year</th><th class="num">/ month</th><th class="num">Biweekly</th><th class="num">Total deductions</th></tr>
+        <tr><td>$35,000</td><td class="num">$29,014</td><td class="num">$2,418</td><td class="num">$1,116</td><td class="num">$5,986</td></tr>
+        <tr><td>$40,000</td><td class="num">$32,594</td><td class="num">$2,716</td><td class="num">$1,254</td><td class="num">$7,406</td></tr>
+        <tr><td>$45,000</td><td class="num">$36,323</td><td class="num">$3,027</td><td class="num">$1,397</td><td class="num">$8,677</td></tr>
+        <tr><td>$50,000</td><td class="num">$39,903</td><td class="num">$3,325</td><td class="num">$1,535</td><td class="num">$10,097</td></tr>
+        <tr><td>$60,000</td><td class="num">$47,159</td><td class="num">$3,930</td><td class="num">$1,814</td><td class="num">$12,841</td></tr>
+        <tr><td>$75,000</td><td class="num">$56,670</td><td class="num">$4,722</td><td class="num">$2,180</td><td class="num">$18,330</td></tr>
+        <tr><td>$100,000</td><td class="num">$73,748</td><td class="num">$6,146</td><td class="num">$2,836</td><td class="num">$26,252</td></tr>
+      </table>
+      </div>
+      <h3>What comes off a Canadian paycheque?</h3>
+      <p>Four things: federal income tax, provincial or territorial income tax, CPP (or QPP in Quebec) pension contributions, and EI premiums. Ontario adds two more inside its provincial tax — a surtax on higher basic tax and the Ontario health premium, up to $900 a year. This calculator shows each one separately, so you can see exactly where the money goes.</p>
+      <h3>Gross pay vs net pay — what's the difference?</h3>
+      <p>Gross pay is your salary before deductions. Net pay — take-home pay — is what actually lands in your account. On a $50,000 Ontario salary in 2027, the gap is about $10,097 a year: roughly $39,903 reaches you, or about $1,535 every two weeks.</p>
+      <h3>Why does my province change my take-home pay?</h3>
+      <p>Each province and territory sets its own tax brackets and basic personal amount, and Quebec runs its own pension plan (QPP) with a 16.5% federal tax abatement. Same salary, different province, different paycheque — pick yours above to compare.</p>
+    </section>
   </div>
   <p class="fineprint">Educational tool only, not tax advice. 2027 figures per CRA T4127 payroll formulas (effective January 1, 2027) and Revenu Québec.</p>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much is a $50,000 salary after tax in Ontario in 2027?","acceptedAnswer":{"@type":"Answer","text":"About $39,903 a year in take-home pay — roughly $3,325 a month or $1,535 biweekly — after federal tax, Ontario tax including surtax and the health premium, CPP and EI, claiming basic personal amounts only."}},
+{"@type":"Question","name":"What comes off a Canadian paycheque?","acceptedAnswer":{"@type":"Answer","text":"Federal income tax, provincial or territorial income tax, CPP (or QPP in Quebec) pension contributions, and EI premiums. Ontario also charges a surtax and the Ontario health premium inside its provincial tax."}},
+{"@type":"Question","name":"What is the difference between gross pay and net pay?","acceptedAnswer":{"@type":"Answer","text":"Gross pay is your salary before deductions. Net pay, or take-home pay, is what lands in your account after income tax, CPP/QPP and EI are taken off."}}
+]}
+</script>
 <script>
 (function () {
   'use strict';
@@ -208,6 +244,25 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; }
     }
     return t;
   }
+  // Ontario health premium on taxable income (2027; tiers not indexed).
+  function ontarioHealthPremium(taxable) {
+    if (taxable <= 20000) return 0;
+    if (taxable <= 36000) return Math.min(.06 * (taxable - 20000), 300);
+    if (taxable <= 48000) return Math.min(300 + .06 * (taxable - 36000), 450);
+    if (taxable <= 72000) return Math.min(450 + .25 * (taxable - 48000), 600);
+    if (taxable <= 200000) return Math.min(600 + .25 * (taxable - 72000), 750);
+    return Math.min(750 + .25 * (taxable - 200000), 900);
+  }
+  // Provincial tax from taxable income and province key. Ontario adds its
+  // surtax (20% of basic Ontario tax over $5,940, plus 36% over $7,603 in
+  // 2027) and the health premium on top of basic tax.
+  function provincialTax(taxable, key) {
+    var P = PROV[key];
+    var basic = Math.max(taxOn(taxable, P.b) - P.bpa * P.b[0][1], 0);
+    if (key !== 'on') return basic;
+    var surtax = .20 * Math.max(basic - 5940, 0) + .36 * Math.max(basic - 7603, 0);
+    return basic + surtax + ontarioHealthPremium(taxable);
+  }
   function fmt(n) {
     var neg = n < 0, s = Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
     return (neg ? '−$' : '$') + s;
@@ -233,9 +288,8 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; }
     var fedCredit = bpa * .14 + (cpp + cpp2 + ei) * .14;
     var fedTax = Math.max(fedGross - fedCredit, 0);
     if (P.abate) fedTax *= (1 - P.abate);
-    // Provincial
-    var provGross = taxOn(taxable, P.b);
-    var provTax = Math.max(provGross - P.bpa * P.b[0][1], 0);
+    // Provincial (Ontario includes surtax + health premium)
+    var provTax = provincialTax(taxable, key);
     var totalTax = fedTax + provTax;
     var totalDed = totalTax + cpp + cpp2 + ei;
     var takehome = salary - totalDed - rrspDed; // RRSP cash also leaves the pocket
@@ -250,7 +304,7 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; }
       var e2 = Math.min(t2, EI.mie) * EI.rate;
       var ft = Math.max(g - (bp*.14 + (c2+c22+e2)*.14), 0);
       if (P.abate) ft *= (1 - P.abate);
-      return ft + Math.max(taxOn(t2, P.b) - P.bpa*P.b[0][1], 0);
+      return ft + provincialTax(t2, key);
     }
     var marg = salary > 0 ? (allTax(salary+1000) - allTax(salary)) / 1000 : 0;
     return { P:P, taxable:taxable, cpp:cpp, cpp2:cpp2, ei:ei, fedTax:fedTax, provTax:provTax,
