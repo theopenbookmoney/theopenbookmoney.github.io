@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>TFSA Contribution Room Calculator Canada 2027 — Your Limit and Room Left · The Open Book</title>
+<meta name="description" content="Free TFSA contribution room calculator for Canada. Enter your birth year, contributions and withdrawals to see your TFSA room on January 1, 2027, including the new $7,500 limit, and avoid the 1% over-contribution tax." />
+<style>
+:root{--paper:#faf9f7;--surface:#fff;--surface-2:#f1efe9;--ink:#1a1a2e;--muted:#6b7280;--line:#e5e1da;--acc:#2a7f62;--warn:#b3261e;--radius:12px}
+@media(prefers-color-scheme:dark){:root{--paper:#0f0f1a;--surface:#1a1a2e;--surface-2:#23233a;--ink:#ece9e2;--muted:#9aa0ae;--line:#2e2e44;--acc:#5fc9a8;--warn:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,'Segoe UI',sans-serif}
+.page{max-width:1060px;margin:0 auto;padding:30px 22px 60px}.head{max-width:760px;margin-bottom:26px}
+h1{font-family:Georgia,serif;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.1;margin:0 0 10px}.lede{color:var(--muted);font-size:1.05rem;margin:0}
+.grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:22px;align-items:start}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.field{margin-bottom:18px}.field label{display:block;font-weight:600;font-size:.93rem;margin-bottom:6px}
+.field small{color:var(--muted);display:block;margin-top:4px}
+input{width:100%;min-height:42px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);padding:8px 12px;font:inherit;font-weight:600;text-align:right}
+.eyebrow{color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
+.bignum{font-family:Georgia,serif;font-size:clamp(2.2rem,5vw,3rem);margin:0;color:var(--acc)}.bignum.over{color:var(--warn)}
+.sub{color:var(--muted);margin:6px 0 0}.warn{color:var(--warn);font-weight:600}
+.stats{display:flex;gap:14px;margin-top:16px;flex-wrap:wrap}.stat{background:var(--surface-2);border-radius:10px;padding:10px 14px;flex:1 1 150px}
+.stat .k{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.stat .v{font-size:1.2rem;font-weight:700}
+.section{max-width:760px;margin-top:36px}.section h2{font-family:Georgia,serif;font-size:1.4rem}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.92rem}th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+th{background:var(--surface-2)}a{color:var(--acc)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the TFSA limit for 2027?","acceptedAnswer":{"@type":"Answer","text":"The TFSA dollar limit for 2027 is $7,500. It is added to your unused room on January 1, 2027."}},
+{"@type":"Question","name":"What is the total TFSA room in 2027?","acceptedAnswer":{"@type":"Answer","text":"If you were 18 or older in 2009, have always lived in Canada and have never contributed, your total TFSA room on January 1, 2027 is $116,500."}},
+{"@type":"Question","name":"When does a TFSA withdrawal come back as room?","acceptedAnswer":{"@type":"Answer","text":"A withdrawal returns as contribution room on January 1 of the next year, not right away. Re-contributing it in the same year can cause an over-contribution."}},
+{"@type":"Question","name":"What is the TFSA over-contribution tax?","acceptedAnswer":{"@type":"Answer","text":"CRA charges 1% per month on the highest excess amount in your TFSA for each month it stays there."}}]}
+</script>
+<style>
+/* The Open Book canonical palette (light + dark), laid over each
+   calculator's own styles so every tool matches the site. Per-tool
+   data colors (interest vs principal, TFSA vs RRSP, ...) keep their
+   own hues — only the shared chrome tokens are unified. */
+:root { --paper: #faf9f7; --surface: #ffffff; --surface-2: #f1efe9; --ink: #1a1a2e; --muted: #6b7280; --line: #e5e1da; --green: #2a7f62; --acc: #2a7f62; --accent: #2a7f62; --green-soft: #dcefe7; --track: #e5e1da; --focus: #2a7f62; --radius: 12px; --radius-lg: 12px; --shadow: 0 14px 40px rgba(26, 26, 46, 0.08); }
+@media (prefers-color-scheme: dark) { :root { --paper: #0f0f1a; --surface: #1a1a2e; --surface-2: #23233a; --ink: #ece9e2; --muted: #9aa0ae; --line: #2e2e44; --green: #5fc9a8; --acc: #5fc9a8; --accent: #5fc9a8; --green-soft: #173f31; --track: #2e2e44; --focus: #5fc9a8; --shadow: 0 14px 40px rgba(0, 0, 0, 0.4); } }
+body { font-family: -apple-system, 'Segoe UI', sans-serif; }
+</style>
+<link rel="canonical" href="https://theopenbookmoney.com/tools/tfsa-room-calc.html">
+<link rel="apple-touch-icon" href="/tools/tfsa-room-calc-icon-180.png">
+<link rel="manifest" href="/tools/tfsa-room-calc-manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TFSA Room Calculator">
+<meta name="theme-color" content="#faf9f7">
+<script>if ('serviceWorker' in navigator) {window.addEventListener('load', function () {navigator.serviceWorker.register('/sw.js').catch(function () {});});}</script>
+</head>
+<body>
+  <div class="topbar" style="display:flex;align-items:center;gap:10px;max-width:1060px;margin:0 auto;padding:14px 22px;">
+    <a class="brand" href="../index.html" target="_top" style="font-weight:700;color:var(--ink);text-decoration:none;">📖 The Open Book</a>
+    <span class="sep">&middot;</span>
+    <a href="index.html" target="_top" style="color:var(--muted);">All tools</a>
+  </div>
+<div class="page">
+<div class="head">
+<h1>TFSA Contribution Room Calculator 2027</h1>
+<p class="lede">How much can you put in your TFSA? Enter your birth year, what you have contributed and what you have withdrawn. We add every annual limit since 2009 — including the new <strong>$7,500 for 2027</strong> — and show your room on January 1, 2027.</p>
+</div>
+<div class="grid">
+<div class="card">
+<div class="field"><label for="birthYear">Year you were born</label><input id="birthYear" type="number" value="1990" min="1900" max="2027"></div>
+<div class="field"><label for="residentYear">Year you became a Canadian resident</label><input id="residentYear" type="number" value="1990" min="1900" max="2027"><small>Leave as your birth year if you have always lived in Canada.</small></div>
+<div class="field"><label for="contributedBefore">Total contributed before 2027 ($)</label><input id="contributedBefore" type="number" value="0" min="0"><small>All your TFSAs, every bank. Direct transfers between your own TFSAs do not count.</small></div>
+<div class="field"><label for="withdrawnBefore">Total withdrawn before 2027 ($)</label><input id="withdrawnBefore" type="number" value="0" min="0"></div>
+<div class="field"><label for="contributed2027">Contributed in 2027 ($)</label><input id="contributed2027" type="number" value="0" min="0"></div>
+<div class="field"><label for="withdrawn2027">Withdrawn in 2027 ($)</label><input id="withdrawn2027" type="number" value="0" min="0"><small>Returns as room on January 1, 2028 — not before.</small></div>
+</div>
+<div class="card">
+<p class="eyebrow">Your TFSA room on January 1, 2027</p>
+<p class="bignum" id="roomJan1">$116,500</p>
+<p class="sub" id="roomNote"></p>
+<div class="stats">
+<div class="stat"><div class="k">Room left after 2027 moves</div><div class="v" id="roomLeft">$116,500</div></div>
+<div class="stat"><div class="k">Lifetime room earned</div><div class="v" id="lifetimeRoom">$116,500</div></div>
+<div class="stat"><div class="k">First eligible year</div><div class="v" id="firstYear">2009</div></div>
+</div>
+<p class="sub">CRA My Account shows your room as of January 1 and updates only once a year, in spring. It misses everything you did this year — this calculator counts it. See the <a href="../tfsa-limits.html">TFSA limits tracker</a> and read <a href="../tfsa-room.html">why your TFSA room is not what CRA says it is</a>.</p>
+</div>
+</div>
+
+<div class="section">
+<h2>How TFSA contribution room works</h2>
+<p>Your room is every annual limit from the year you turned 18 (or became a Canadian resident, if later; TFSAs started in 2009), minus everything you have contributed, plus withdrawals from earlier years. A withdrawal comes back as room on <strong>January 1 of the next year</strong>. Contribute more than your room and CRA charges <strong>1% per month</strong> on the excess.</p>
+<p><strong>Example:</strong> eligible since 2009, $50,000 contributed in total, $12,000 withdrawn before 2027. Room on January 1, 2027 = $116,500 − $50,000 + $12,000 = <strong>$78,500</strong>.</p>
+<h2>TFSA limits by year</h2>
+<table><tr><th>Year</th><th>Annual limit</th><th>Total since 2009</th></tr>
+<tr><td>2027</td><td>$7,500</td><td>$116,500</td></tr>
+<tr><td>2024–2026</td><td>$7,000</td><td>$109,000</td></tr>
+<tr><td>2023</td><td>$6,500</td><td>$88,000</td></tr>
+<tr><td>2019–2022</td><td>$6,000</td><td>$81,500</td></tr>
+<tr><td>2016–2018</td><td>$5,500</td><td>$57,500</td></tr>
+<tr><td>2015</td><td>$10,000</td><td>$41,000</td></tr>
+<tr><td>2013–2014</td><td>$5,500</td><td>$31,000</td></tr>
+<tr><td>2009–2012</td><td>$5,000</td><td>$20,000</td></tr>
+</table>
+<h2>Questions</h2>
+<p><strong>What is the TFSA limit for 2027?</strong> $7,500, added to your unused room on January 1, 2027.</p>
+<p><strong>What if I have never contributed?</strong> Your room is every limit since you turned 18 added up — $116,500 if you were 18 in 2009 and always lived in Canada.</p>
+<p><strong>Does growth use room?</strong> No. Only contributions use room, and only withdrawals bring it back. What your investments earn inside the TFSA does not change your room.</p>
+<p><strong>Not included:</strong> years you were a non-resident for the whole year (no new room those years), and any excess you already carry. Check CRA My Account for your official January 1 figure, then adjust for this year's moves.</p>
+</div>
+</div>
+<script>
+var TFSA_LIMITS = {2009:5000,2010:5000,2011:5000,2012:5000,2013:5500,2014:5500,2015:10000,2016:5500,2017:5500,2018:5500,2019:6000,2020:6000,2021:6000,2022:6000,2023:6500,2024:7000,2025:7000,2026:7000,2027:7500};
+function firstEligibleYear(birthYear, residentYear) {
+  return Math.max(2009, birthYear + 18, residentYear);
+}
+function lifetimeRoom(firstYear, throughYear) {
+  var total = 0;
+  for (var year = firstYear; year <= throughYear; year++) total += TFSA_LIMITS[year] || 0;
+  return total;
+}
+function money(amount) {
+  return (amount < 0 ? "-$" : "$") + Math.abs(Math.round(amount)).toLocaleString("en-CA");
+}
+function numberFrom(id) {
+  var value = parseFloat(document.getElementById(id).value);
+  return isNaN(value) ? 0 : value;
+}
+function updateTfsaRoom() {
+  var firstYear = firstEligibleYear(numberFrom("birthYear"), numberFrom("residentYear"));
+  var earned = lifetimeRoom(firstYear, 2027);
+  var roomJan1 = earned - numberFrom("contributedBefore") + numberFrom("withdrawnBefore");
+  var roomLeft = roomJan1 - numberFrom("contributed2027");
+  document.getElementById("roomJan1").textContent = money(roomJan1);
+  document.getElementById("roomJan1").className = "bignum" + (roomLeft < 0 ? " over" : "");
+  document.getElementById("roomLeft").textContent = money(roomLeft);
+  document.getElementById("lifetimeRoom").textContent = money(earned);
+  document.getElementById("firstYear").textContent = firstYear > 2027 ? "Not yet" : firstYear;
+  var note = document.getElementById("roomNote");
+  if (roomLeft < 0) {
+    note.innerHTML = "<span class='warn'>Over-contributed by " + money(-roomLeft) + ".</span> CRA charges 1% per month on the excess until you withdraw it or new room arrives.";
+  } else if (numberFrom("withdrawn2027") > 0) {
+    note.textContent = "Your 2027 withdrawal of " + money(numberFrom("withdrawn2027")) + " returns as room on January 1, 2028.";
+  } else {
+    note.textContent = "That is how much you can contribute in 2027 without over-contributing.";
+  }
+}
+["birthYear","residentYear","contributedBefore","withdrawnBefore","contributed2027","withdrawn2027"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", updateTfsaRoom);
+});
+updateTfsaRoom();
+</script>
+
+<script>
+(function () {
+  var last = 0, t = null;
+  function post() {
+    var h = document.documentElement.scrollHeight;
+    if (h !== last) { last = h; parent.postMessage({ obmCalcHeight: h }, '*'); }
+  }
+  function schedule() { clearTimeout(t); t = setTimeout(post, 120); }
+  window.addEventListener('load', schedule);
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.documentElement);
+  document.addEventListener('input', schedule);
+  setTimeout(post, 600);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "084b6179e16449d4ab3fce3209ef1274"}'></script><!-- End Cloudflare Web Analytics --><section class="ob-signup" id="signup">
+  <h2>Get the updates, not the noise</h2>
+  <p class="ob-signup-sub">One email when a tracker is refreshed or a new tool ships.
+     No spam, no selling your address, unsubscribe anytime with one click.</p>
+  <form class="ob-signup-form" id="ob-signup-form">
+    <label class="ob-signup-label" for="ob-signup-email">Email address</label>
+    <input id="ob-signup-email" type="email" name="email" required
+           placeholder="you@example.com" autocomplete="email">
+    <input type="submit" value="Subscribe">
+  </form>
+  <p class="ob-signup-msg" id="ob-signup-msg" aria-live="polite"></p>
+  <p class="ob-signup-fine">We use your email only for these updates, and only after you
+     confirm. Unsubscribe anytime with one click.</p>
+</section>
+<script>
+(function () {
+  var FORM_ACTION = "https://open-book-newsletter.theopenbookmoney.workers.dev/api/subscribe"; // e.g. https://signup.theopenbookmoney.com/api/subscribe
+  var form = document.getElementById("ob-signup-form");
+  var msg = document.getElementById("ob-signup-msg");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = document.getElementById("ob-signup-email").value.trim();
+    msg.textContent = "Sending…";
+    fetch(FORM_ACTION, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: email, source: location.pathname }),
+    })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok) {
+          msg.textContent = res.j.already
+            ? "You're already on the list — nothing more to do."
+            : "Check your inbox — click the confirmation link and you're in.";
+          form.reset();
+        } else {
+          msg.textContent = res.j.error === "invalid email"
+            ? "That email doesn't look right — try again."
+            : "Something went wrong — please try again in a bit.";
+        }
+      })
+      .catch(function () { msg.textContent = "Something went wrong — please try again in a bit."; });
+  });
+})();
+</script>
+<style>
+  .ob-signup { background: #fff; border: 1px solid #e5e1da; border-radius: 12px;
+               padding: 1.75rem 1.5rem; margin: 2.5rem 0; }
+  .ob-signup h2 { font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 1.2rem;
+                  color: #1a1a2e; margin-bottom: 0.35rem; }
+  .ob-signup-sub { color: #6b7280; font-size: 0.98rem; margin-bottom: 1rem; }
+  .ob-signup-form { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+  .ob-signup-label { position: absolute; left: -9999px; }
+  .ob-signup-form input[type="email"] { flex: 1 1 220px; font-size: 1rem; padding: 0.65rem 0.8rem;
+      border: 1px solid #e5e1da; border-radius: 8px; font-family: -apple-system, 'Segoe UI', sans-serif; }
+  .ob-signup-form input[type="submit"] { font-size: 1rem; font-weight: 600; color: #fff;
+      background: #2a7f62; border: none; border-radius: 8px; padding: 0.65rem 1.25rem; cursor: pointer;
+      font-family: -apple-system, 'Segoe UI', sans-serif; }
+  .ob-signup-form input[type="submit"]:hover { background: #236e55; }
+  .ob-signup-msg { font-size: 0.95rem; margin-top: 0.75rem; min-height: 1.4em; }
+  .ob-signup-fine { color: #6b7280; font-size: 0.82rem; margin-top: 0.75rem; }
+  @media (prefers-color-scheme: dark) {
+    .ob-signup { background: #1a1a2e; border-color: #2e2e44; }
+    .ob-signup h2 { color: #ece9e2; }
+    .ob-signup-sub, .ob-signup-fine { color: #9aa0ae; }
+    .ob-signup-form input[type="email"] { background: #0f0f1a; color: #ece9e2; border-color: #2e2e44; }
+  }
+</style>
+</body>
+
+</html>
