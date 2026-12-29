@@ -104,7 +104,7 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; }
   <div class="tool-page">
     <div class="tool-head">
       <h1>GIS Estimator</h1>
-      <p class="lede">The Guaranteed Income Supplement can add up to $1,138.90 a month, tax-free, on top of Old Age Security — if your income is low enough. See roughly what it would pay.</p>
+      <p class="lede">The Guaranteed Income Supplement can add up to $1,143.46 a month, tax-free, on top of Old Age Security — if your income is low enough. See roughly what it would pay.</p>
     </div>
     <div class="tool-grid">
       <div class="card inputs">
@@ -155,7 +155,7 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; }
         <details class="assumptions">
           <summary>Assumptions</summary>
           <ul>
-            <li>Figures are October–December 2026 Government of Canada maximums and income limits. Amounts change every quarter — the next update comes in January 2027.</li>
+            <li>Figures are January–March 2027 Government of Canada maximums and income limits. Amounts change every quarter — the next update comes in April 2027.</li>
             <li>This is an estimate using the simplified rule (about $1 of GIS lost per $2 of other income). The exact reduction rates vary by income bracket and situation, so your real amount comes from Service Canada's OAS estimator.</li>
             <li>Income counted is last year's net income besides OAS, after the employment exemption. OAS itself never counts. TFSA withdrawals never count; RRSP and RRIF withdrawals count in full.</li>
             <li>Assumes a full OAS pension. A partial OAS pension changes the numbers — contact Service Canada for your exact amount.</li>
@@ -168,12 +168,12 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; }
 <script>
 (function () {
   'use strict';
-  // October–December 2026 Government of Canada figures, verified against Canada.ca.
+  // January–March 2027 Government of Canada figures, verified against Canada.ca.
   var SITUATIONS = {
-    'single':          { maxMonthly: 1138.90, incomeLimit: 23112, label: 'single, widowed or divorced' },
-    'couple-oas':      { maxMonthly: 685.56,  incomeLimit: 30528, label: 'couple, both on a full OAS pension', perPerson: true },
-    'couple-allowance':{ maxMonthly: 685.56,  incomeLimit: 42768, label: 'couple, spouse receives the Allowance' },
-    'couple-no-oas':   { maxMonthly: 1138.90, incomeLimit: 55392, label: 'couple, spouse receives neither OAS nor the Allowance' }
+    'single':          { maxMonthly: 1143.46, incomeLimit: 23208, label: 'single, widowed or divorced' },
+    'couple-oas':      { maxMonthly: 688.30,  incomeLimit: 30672, label: 'couple, both on a full OAS pension', perPerson: true },
+    'couple-allowance':{ maxMonthly: 688.30,  incomeLimit: 42960, label: 'couple, spouse receives the Allowance' },
+    'couple-no-oas':   { maxMonthly: 1143.46, incomeLimit: 55632, label: 'couple, spouse receives neither OAS nor the Allowance' }
   };
   var $ = function (id) { return document.getElementById(id); };
   function formatDollars(n) { var s = Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); return (n < 0 ? '−$' : '$') + s; }
