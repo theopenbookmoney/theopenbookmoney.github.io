@@ -82,6 +82,7 @@ body { font-family: -apple-system, 'Segoe UI', sans-serif; }
 <div class="stat"><div class="k">Lifetime room earned</div><div class="v" id="lifetimeRoom">$116,500</div></div>
 <div class="stat"><div class="k">First eligible year</div><div class="v" id="firstYear">2009</div></div>
 </div>
+<p><button id="shareResult" type="button" style="background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer">Copy my result to share</button> <span class="sub" id="shareNote"></span></p>
 <p class="sub">CRA My Account shows your room as of January 1 and updates only once a year, in spring. It misses everything you did this year — this calculator counts it. See the <a href="../tfsa-limits.html">TFSA limits tracker</a> and read <a href="../tfsa-room.html">why your TFSA room is not what CRA says it is</a>.</p>
 </div>
 </div>
@@ -148,6 +149,14 @@ function updateTfsaRoom() {
   document.getElementById(id).addEventListener("input", updateTfsaRoom);
 });
 updateTfsaRoom();
+document.getElementById("shareResult").addEventListener("click", function () {
+  var text = "My TFSA room on January 1, 2027 is " + document.getElementById("roomJan1").textContent +
+    ". Check yours: https://theopenbookmoney.com/tools/tfsa-room-calc.html";
+  if (navigator.share) { navigator.share({ text: text }); return; }
+  navigator.clipboard.writeText(text).then(function () {
+    document.getElementById("shareNote").textContent = "Copied.";
+  });
+});
 </script>
 
 <script>
